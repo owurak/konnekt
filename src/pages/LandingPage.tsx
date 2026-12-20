@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import type { BusinessListing, IconName } from "@/types";
 import { usePwaInstallPrompt } from "@/hooks/usePwaInstallPrompt";
 import { useNavigate } from "react-router-dom";
@@ -12,6 +12,10 @@ export function LandingPage({ listings }: { listings: BusinessListing[] }) {
   const pwaInstall = usePwaInstallPrompt();
   const [selectedCategory, setSelectedCategory] = useState("Beauty & Makeup");
   const [directorySearch, setDirectorySearch] = useState("");
+  const [contactName, setContactName] = useState("");
+  const [contactEmail, setContactEmail] = useState("");
+  const [contactMessage, setContactMessage] = useState("");
+  const [contactSent, setContactSent] = useState(false);
   const featuredCategories = [
     {
       title: "Beauty & Makeup",
@@ -81,6 +85,14 @@ export function LandingPage({ listings }: { listings: BusinessListing[] }) {
       return;
     }
     window.alert("To install Konnekt, open your browser menu and choose Install app or Add to Home screen.");
+  };
+
+  const submitContact = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const subject = encodeURIComponent(`Konnekt enquiry from ${contactName}`);
+    const body = encodeURIComponent(`Name: ${contactName}\nEmail: ${contactEmail}\n\n${contactMessage}`);
+    setContactSent(true);
+    window.location.href = `mailto:hello@konnekt.africa?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -167,6 +179,43 @@ export function LandingPage({ listings }: { listings: BusinessListing[] }) {
         <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-white/58">
           Want your business listed? Register your Konnekt profile, post opportunities, or contact the platform team at hello@konnekt.africa.
         </p>
+        <form className="mx-auto mt-7 grid max-w-2xl gap-3 text-left sm:grid-cols-2" onSubmit={submitContact}>
+          <label className="text-sm font-bold text-white/75">
+            Name
+            <input
+              className="mt-2 h-12 w-full rounded-xl border border-white/12 bg-[#2a2a2a] px-4 font-normal text-white outline-none placeholder:text-white/35 focus:border-[#008a58]"
+              value={contactName}
+              onChange={(event) => setContactName(event.target.value)}
+              placeholder="Your name"
+              required
+            />
+          </label>
+          <label className="text-sm font-bold text-white/75">
+            Email
+            <input
+              className="mt-2 h-12 w-full rounded-xl border border-white/12 bg-[#2a2a2a] px-4 font-normal text-white outline-none placeholder:text-white/35 focus:border-[#008a58]"
+              type="email"
+              value={contactEmail}
+              onChange={(event) => setContactEmail(event.target.value)}
+              placeholder="you@example.com"
+              required
+            />
+          </label>
+          <label className="text-sm font-bold text-white/75 sm:col-span-2">
+            Message
+            <textarea
+              className="mt-2 min-h-28 w-full resize-y rounded-xl border border-white/12 bg-[#2a2a2a] px-4 py-3 font-normal text-white outline-none placeholder:text-white/35 focus:border-[#008a58]"
+              value={contactMessage}
+              onChange={(event) => setContactMessage(event.target.value)}
+              placeholder="Tell us about your business or enquiry..."
+              required
+            />
+          </label>
+          <div className="sm:col-span-2">
+            <Button className="w-full bg-[#003b1f] hover:bg-[#00502b]" type="submit">Send enquiry</Button>
+            {contactSent ? <p className="mt-3 text-sm text-[#D4AF37]">Opening your email app to send the enquiry...</p> : null}
+          </div>
+        </form>
         <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
           <Button className="bg-[#003b1f] hover:bg-[#00502b]" size="lg" onClick={() => navigate("/register")}>Register</Button>
           <Button className="border-white/15 bg-white/5 text-white hover:bg-white/10" variant="outline" size="lg" onClick={() => navigate("/login")}>Login</Button>
