@@ -340,7 +340,12 @@ function AppRoutes() {
       navigate("/");
     } catch (socialError) {
       const message = socialError instanceof Error ? socialError.message : String(socialError);
-      if (shouldUseRedirectSignIn() && message.includes("auth/popup-blocked")) {
+      const shouldFallbackToRedirect =
+        shouldUseRedirectSignIn() ||
+        message.includes("auth/popup-blocked") ||
+        message.includes("auth/cancelled-popup-request") ||
+        message.includes("auth/network-request-failed");
+      if (shouldFallbackToRedirect) {
         await signInWithRedirect(auth, provider);
         return;
       }

@@ -16,6 +16,15 @@ Demo mode starts on the login screen. Use the member or admin demo credentials o
 8. In Firebase Console, open Firestore, find your document in `users`, and change `role` from `member` to `admin`.
 9. Build and deploy the app.
 
+## Authentication Domains
+
+For Google sign-in, open Firebase Console -> Authentication -> Sign-in method -> Google and enable the provider. Then open Authentication -> Settings -> Authorized domains and add:
+
+- `konnekt-three.vercel.app`
+- `konnekt-98ba5.firebaseapp.com`
+
+If you add a custom domain, add that domain too. Google sign-in may reject embedded or disabled-JavaScript browsers; open Konnekt in Chrome, Edge, Safari, or Firefox for the most reliable sign-in experience.
+
 ## Firebase Collections
 
 - `users`

@@ -134,6 +134,12 @@ export function getSocialAuthErrorMessage(error: unknown, providerName?: "google
   if (message.includes("auth/popup-blocked")) {
     return "Your browser blocked the sign-in popup. Try again, or use email and password.";
   }
+  if (message.includes("auth/cancelled-popup-request")) {
+    return "Another sign-in window is already open. Close it and try again.";
+  }
+  if (message.includes("auth/network-request-failed")) {
+    return "Google sign-in could not reach Firebase. Check your connection and try again.";
+  }
   if (message.includes("auth/operation-not-allowed")) {
     return `Enable ${providerLabel} sign-in in Firebase Authentication first.`;
   }

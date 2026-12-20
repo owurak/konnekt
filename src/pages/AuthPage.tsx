@@ -203,7 +203,11 @@ export function AuthPage({
                   </div>
                   {!firebaseEnabled ? (
                     <p className="text-center text-xs text-slate-500">Social sign-in appears after Firebase is connected.</p>
-                  ) : null}
+                  ) : (
+                    <p className="text-center text-xs text-slate-500">
+                      If Google blocks sign-in in an embedded browser, open Konnekt in Chrome or Safari and try again.
+                    </p>
+                  )}
                   <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
                     <span className="h-px flex-1 bg-slate-200" />
                     <span>Email</span>

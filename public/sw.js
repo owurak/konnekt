@@ -1,4 +1,4 @@
-const SW_VERSION = "konnekt-pwa-v2-logo";
+const SW_VERSION = "konnekt-pwa-v3-directory-auth";
 
 self.addEventListener("install", () => {
   self.skipWaiting();
