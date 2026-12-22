@@ -93,16 +93,32 @@ export function DashboardPage({
   const userListings = listings.filter((listing) => listing.sellerId === currentUser.id);
   const pendingListingCount = userListings.filter((listing) => listing.status === "pending").length;
   const verifiedListingCount = visibleListings.filter((listing) => listing.verified).length;
-  const aiSuggestions = [
-    profileCompletion < 85
-      ? `Complete your profile bio and skills to improve trust before customers contact you. You are at ${profileCompletion}%.`
-      : "Your profile looks strong. Pin your best service or product listing next to convert profile visits.",
-    userListings.length
-      ? "Refresh one listing title with price, location, and delivery details so marketplace search can match it faster."
-      : "Create your first listing with a clear image, price, condition, and WhatsApp number to start selling.",
-    visibleOpportunities.length
-      ? "Reply to one opportunity today and mention your relevant skills in the first two lines."
-      : "Post a collaboration, service request, or job lead to activate the professional side of your network.",
+  const growthSteps = [
+    {
+      title: profileCompletion < 85 ? "Complete your profile" : "Keep your profile current",
+      detail:
+        profileCompletion < 85
+          ? `Your profile is ${profileCompletion}% complete. Add your skills and background to help people trust and find you.`
+          : "Your profile is in good shape. Review it now and make sure your experience and contact details are current.",
+      actionLabel: "View profile",
+      onAction: () => navigate(`/profile/${currentUser.id}`),
+    },
+    {
+      title: userListings.length ? "Improve your storefront" : "Create your first listing",
+      detail: userListings.length
+        ? "Keep your listings current with clear descriptions, prices, location, and a way for buyers to reach you."
+        : "Show customers what you offer. Add a clear description, price, location, and contact details.",
+      actionLabel: userListings.length ? "Add another listing" : "Create listing",
+      onAction: () => setShowListingForm(true),
+    },
+    {
+      title: visibleOpportunities.length ? "Explore opportunities" : "Share an opportunity",
+      detail: visibleOpportunities.length
+        ? `${visibleOpportunities.length} opportunities are available to explore. Find one that matches your goals.`
+        : "Post a job, business lead, or collaboration request to connect with the right people.",
+      actionLabel: visibleOpportunities.length ? "Browse opportunities" : "Post opportunity",
+      onAction: () => navigate("/opportunities"),
+    },
   ];
   const monetizationCards = [
     { title: "Boosted listings", detail: "Sellers pay to rank above normal results for 7 or 30 days." },
@@ -207,17 +223,19 @@ export function DashboardPage({
         </section>
 
         <Panel className="border border-[#2DD4BF]/20 bg-[#ECFEFF]">
-          <SectionTitle title="AI growth assistant" action={<Badge tone="primary">Beta</Badge>} />
+          <SectionTitle title="Grow on Konnekt" action={<Badge tone="primary">Next steps</Badge>} />
           <div className="mt-4 grid gap-3">
-            {aiSuggestions.map((suggestion) => (
-              <div key={suggestion} className="rounded-2xl border border-cyan-200 bg-white p-4 text-sm leading-6 text-slate-700">
-                <span className="font-bold text-[#0F766E]">AI suggestion: </span>
-                {suggestion}
+            {growthSteps.map((step, index) => (
+              <div key={step.title} className="flex flex-col gap-3 rounded-2xl border border-cyan-200 bg-white p-4 sm:flex-row sm:items-center">
+                <div className="flex-1">
+                  <p className="text-sm font-bold text-[#071D2B]">{index + 1}. {step.title}</p>
+                  <p className="mt-1 text-sm leading-6 text-slate-600">{step.detail}</p>
+                </div>
+                <Button className="shrink-0" variant="outline" size="sm" onClick={step.onAction}>
+                  {step.actionLabel}
+                </Button>
               </div>
             ))}
-          </div>
-          <div className="mt-4 rounded-2xl bg-[#071D2B] p-4 text-sm leading-6 text-cyan-50/80">
-            Later, connect this panel to an OpenAI-powered backend endpoint to rewrite listings, generate outreach messages, recommend matches, and detect spam before admin review.
           </div>
         </Panel>
 
